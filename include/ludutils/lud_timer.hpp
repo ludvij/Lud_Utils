@@ -34,7 +34,7 @@ public:
     sT GetS() const noexcept { return std::chrono::duration_cast<sT>(m_total); }
 
 protected:
-    std::string m_name;
+    std::string_view m_name;
     std::chrono::time_point<ClockT> m_begin;
 
     uT m_total{};

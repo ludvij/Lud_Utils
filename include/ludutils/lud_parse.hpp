@@ -172,28 +172,9 @@ std::string& Replace(std::string& str, char pattern, char replacement);
 template <Lud::integer_type N>
 std::optional<N> Lud::is_num(const std::string_view sv, int base /*=10*/)
 {
-    // house keeping since from chars does not recognize leading plus sign and leading whitespace
-    auto check = Strip(sv);
-    // inplace::RemovePrefix(check, "+");
-    // switch (base)
-    // {
-    // case 16:
-    //     inplace::RemovePrefix(check, "0X");
-    //     break;
-    // case 2:
-    //     inplace::RemovePrefix(check, "0B");
-    //     break;
-    // case 8:
-    //     inplace::RemovePrefix(check, "0O");
-    //     inplace::RemovePrefix(check, "0");
-    //     break;
-    // default:
-    //     break;
-    // }
-
     N val{};
-    const auto first = check.data();
-    const auto last = first + check.size();
+    const auto first = sv.begin();
+    const auto last = sv.end();
     const auto res = std::from_chars(first, last, val, base);
     if (res.ec == std::errc::invalid_argument || res.ec == std::errc::result_out_of_range)
     {
@@ -209,19 +190,9 @@ std::optional<N> Lud::is_num(const std::string_view sv, int base /*=10*/)
 template <Lud::real_type N>
 std::optional<N> Lud::is_num(const std::string_view sv, const std::chars_format fmt /*=std::chars_format::general)*/)
 {
-    auto check = Strip(sv);
-    // if (std::to_underlying(fmt) & std::to_underlying(std::chars_format::hex))
-    // {
-    //     inplace::RemovePrefix(check, "0X");
-    // }
-    // else
-    // {
-    //     inplace::RemovePrefix(check, "+");
-    // }
-
     N val{};
-    const auto first = check.data();
-    const auto last = first + check.size();
+    const auto first = sv.begin();
+    const auto last = sv.end();
     const auto res = std::from_chars(first, last, val, fmt);
     if (res.ec == std::errc::invalid_argument || res.ec == std::errc::result_out_of_range)
     {
